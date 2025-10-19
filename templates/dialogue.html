@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+  <h1>💬 Dialogue Formatter</h1>
+  <p>Paste raw dialogue below to format it into a proper movie script scene:</p>
+
+  <textarea id="text" placeholder="Enter raw dialogue here..." rows="6"></textarea>
+  <br>
+  <button onclick="generate('dialogue')">Format Dialogue</button>
+  <button onclick="downloadText()">📥 Download</button>
+
+  <div id="result" style="margin-top: 20px;"></div>
+</div>
+{% endblock %}

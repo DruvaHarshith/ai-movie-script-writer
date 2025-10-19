@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+  <h1>👤 Your Script History</h1>
+
+  {% if history %}
+    {% for s in history %}
+      <div class="history-card">
+        <strong>{{ s.mode|capitalize }}</strong><br>
+        <em>{{ s.input_text }}</em><br><br>
+        <pre style="white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto; background: #575758; padding: 10px; border-radius: 6px;">
+{{ s.output_text }}
+        </pre>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No history yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

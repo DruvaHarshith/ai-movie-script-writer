@@ -1,0 +1,170 @@
+/* ---------------- Body Styling ---------------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1d1921, #a1b8bb);
+  overflow-x: hidden;
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 98%;
+  background: rgba(255, 255, 255, 0.8); /* semi-transparent */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #1d1921;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+/* ---------------- Container Styling ---------------- */
+.container, .auth-container {
+  max-width: 900px;
+  width: 90%;
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent like login */
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(15px);
+  margin: 120px auto 40px auto; /* push below navbar */
+  color: #fff;
+}
+
+/* ---------------- Headings ---------------- */
+h1, h2 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ---------------- Inputs & Buttons ---------------- */
+textarea, select, input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+}
+
+button {
+  background: #1a1a1a90;
+  color: #fff;
+  border: white;
+  padding: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #333;
+}
+
+/* ---------------- Result Box ---------------- */
+#result {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  margin-top: 20px;
+  white-space: pre-wrap;
+  border-radius: 12px;
+  line-height: 1.6;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* ---------------- History Cards ---------------- */
+.history-card {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.history-card pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.05);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* ---------------- Login/Register Specific ---------------- */
+.toggle-btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.toggle-btns button {
+  background: none;
+  border: 2px solid white;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-btns button.active,
+.toggle-btns button:hover {
+  background: #1d1921;
+  color: white;
+}
+
+form {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+}
+
+form.active {
+  display: flex;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.submit-btn {
+  background: #1d1921;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.submit-btn:hover {
+  background: #333;
+}

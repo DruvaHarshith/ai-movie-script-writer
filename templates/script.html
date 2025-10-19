@@ -1,0 +1,130 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container auth-container">
+  <h1>🎬 Script Generator</h1>
+
+  <!-- Movie idea input -->
+  <textarea id="text" placeholder="Enter your movie idea here..."></textarea>
+  
+  <!-- Action buttons -->
+  <div style="margin-top:15px;">
+    <button onclick="generate('script')">Generate Script</button>
+    <button onclick="showEditBox()">✍️ Edit with AI</button>
+    <button onclick="downloadText()">📥 Download</button>
+  </div>
+
+  <!-- Result display -->
+  <div id="result" style="margin-top:20px;"></div>
+
+  <!-- Inline edit box (hidden initially) -->
+  <div id="editBox" style="display:none; margin-top:20px;">
+    <input type="text" id="editInstruction" placeholder="Enter edit instructions" 
+           style="width:80%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+    <button onclick="editAIInline()">Apply Edit</button>
+  </div>
+</div>
+
+<script>
+async function generate(mode) {
+  const text = document.getElementById('text').value;
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerText = "Generating... Please wait.";
+
+  const res = await fetch('/generate', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ mode, text })
+  });
+
+  const data = await res.json();
+  resultDiv.innerText = data.output || data.error;
+}
+
+function downloadText() {
+  const text = document.getElementById('result').innerText;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'script.txt';
+  link.click();
+}
+
+function showEditBox() {
+  document.getElementById('editBox').style.display = 'block';
+}
+
+async function editAIInline() {
+  const original = document.getElementById('result').innerText;
+  const instruction = document.getElementById('editInstruction').value;
+  if (!instruction) return;
+
+  const res = await fetch('/edit_ai', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ original, instruction })
+  });
+
+  const data = await res.json();
+  document.getElementById('result').innerText = data.output || data.error;
+}
+</script>
+
+<style>
+.auth-container {
+  background: rgba(235, 230, 230, 0.05);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 800px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  margin: 120px auto; /* center vertically under navbar */
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  resize: vertical;
+}
+
+button {
+  background: #1d1921;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #333;
+}
+
+#result {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  white-space: pre-wrap;
+  max-height: 60vh;
+  overflow-y: auto;
+  color: #fff;
+}
+
+#editBox input {
+  margin-right: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+</style>
+
+{% endblock %}

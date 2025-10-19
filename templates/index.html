@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+  <h1>🎬 Welcome to AbyssScript</h1>
+  <p>Create your first movie script and seconds!.</p>
+
+  <div style="margin-top: 30px;">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: center;">
+      <a href="{{ url_for('script_page') }}">
+        <button style="flex: 1;">📝 Generate Script</button>
+      </a>
+      <a href="{{ url_for('dialogue_page') }}">
+        <button style="flex: 1;">💬 Format Dialogue</button>
+      </a>
+      <a href="{{ url_for('profile') }}">
+        <button style="flex: 1;">👤 View Profile</button>
+      </a>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center;">
+    <p>Powered by OpenAI GPT models. Write scripts faster and smarter!</p>
+  </div>
+</div>
+{% endblock %}
